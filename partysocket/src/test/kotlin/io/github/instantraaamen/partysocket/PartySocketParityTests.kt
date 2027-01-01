@@ -30,6 +30,7 @@ class PartySocketParityTests {
         assertFalse(options.enqueuesOnlyWhileConnecting)
         assertNull(options.jitter)
         assertNull(options.debugLogger)
+        assertEquals(30.seconds, options.pingInterval)
     }
 
     @Test fun delaysFollowTheJavaScriptFormula() {

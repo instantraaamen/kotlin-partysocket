@@ -3,7 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     alias(libs.plugins.kotlin.jvm)
     `java-library`
-    `maven-publish`
+    alias(libs.plugins.maven.publish)
 }
 
 group = "io.github.instantraaamen"
@@ -20,7 +20,6 @@ kotlin {
 java {
     sourceCompatibility = JavaVersion.VERSION_11
     targetCompatibility = JavaVersion.VERSION_11
-    withSourcesJar()
 }
 
 tasks.compileTestKotlin {
@@ -44,22 +43,33 @@ tasks.test {
     inputs.property("integrationHost", providers.environmentVariable("PARTYSOCKET_INTEGRATION_HOST").orElse(""))
 }
 
-publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            from(components["java"])
-            artifactId = "partysocket"
-            pom {
-                name.set("kotlin-partysocket")
-                description.set("Unofficial Kotlin client for PartyKit and PartyServer: a reconnecting WebSocket with the options of PartySocket.")
-                url.set("https://github.com/instantraaamen/kotlin-partysocket")
-                licenses {
-                    license {
-                        name.set("MIT")
-                        url.set("https://opensource.org/license/mit")
-                    }
-                }
+mavenPublishing {
+    publishToMavenCentral()
+    // Only a release that goes to Maven Central needs a key; building and publishing locally do not.
+    if (providers.gradleProperty("signAllPublications").orNull != "false") signAllPublications()
+    coordinates(group.toString(), "partysocket", version.toString())
+    pom {
+        name.set("kotlin-partysocket")
+        description.set("Unofficial Kotlin client for PartyKit and PartyServer: a reconnecting WebSocket with the options of PartySocket.")
+        inceptionYear.set("2026")
+        url.set("https://github.com/instantraaamen/kotlin-partysocket")
+        licenses {
+            license {
+                name.set("MIT")
+                url.set("https://opensource.org/license/mit")
             }
+        }
+        developers {
+            developer {
+                id.set("instantraaamen")
+                name.set("instantraaamen")
+                url.set("https://github.com/instantraaamen")
+            }
+        }
+        scm {
+            url.set("https://github.com/instantraaamen/kotlin-partysocket")
+            connection.set("scm:git:https://github.com/instantraaamen/kotlin-partysocket.git")
+            developerConnection.set("scm:git:ssh://git@github.com/instantraaamen/kotlin-partysocket.git")
         }
     }
 }

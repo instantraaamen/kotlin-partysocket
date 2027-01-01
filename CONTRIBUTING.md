@@ -10,6 +10,10 @@ Thank you for helping out.
 - Add or update tests for the behaviour you change. A fix for something that went wrong in a real app gets a test that reproduces it, in `FieldRequirementTests`.
 - Add a line to the Unreleased section of `CHANGELOG.md`.
 
+## Trying a change in an app
+
+`./gradlew publishToMavenLocal -PsignAllPublications=false` puts the library into your local Maven repository. No signing key is needed.
+
 ## Style
 
 - Follow the [Kotlin coding conventions](https://kotlinlang.org/docs/coding-conventions.html). Warnings are errors.
